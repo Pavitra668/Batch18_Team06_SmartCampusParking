@@ -1,262 +1,422 @@
-# Smart Campus Parking System
+# SMART CAMPUS PARKING SYSTEM
 
-**Mini Hackathon – C Programming Lab**
-**Problem 5: Smart Campus Parking System**
+## Team Name: Alpha Architects
 
----
+**Project Name:** Smart Campus Parking System
 
-## 1. Team Details
+**Team Number:** 06\
+**Batch:** 18
 
-| Field | Details |
-|---|---|
-| Team Number | `<Team No.>` |
-| Batch | `<Batch>` |
-| Member 1 | `<Name> (<Roll No.>)` |
-| Member 2 | `<Name> (<Roll No.>)` |
-| Member 3 | `<Name> (<Roll No.>)` |
-| Faculty | `<Faculty Name>` |
+### Team Members, SAP IDs and Contributions
 
----
+    S. No. Team Member            SAP ID Contribution
+  -------- ----------------- ----------- ----------------------------------
+         1 Anshika Dwivedi     590032202 Vehicle Registration
+         2 Saket Mishra        590032178 Billing and Vehicle Exit
+         3 Pavitra Sisodia     590038116 Parking Monitoring and Main Menu
 
-## 2. Problem Statement
+------------------------------------------------------------------------
 
-Design a parking management program that tracks vehicle entry, exit and available parking spaces in a campus parking area.
+## 1. Problem Statement
 
-**Requirements covered**
+Managing parking spaces in a campus can become difficult when multiple
+vehicles enter and leave throughout the day. Manual parking management
+may lead to duplicate vehicle entries, improper allocation of parking
+spaces, and difficulty in calculating parking fees.
 
-- Maintain a fixed number of parking spaces (15 slots).
-- Record vehicle registration numbers and simplified parking durations (entered in minutes).
-- Calculate parking charges based on duration.
-- Prevent duplicate entry and report when the parking area is full.
+The Smart Campus Parking System is a menu-driven C program designed to
+manage vehicle parking efficiently. It maintains 15 parking slots,
+records vehicle registration numbers and types, prevents duplicate
+entries, displays parking availability, and calculates parking charges
+based on the exact parking duration.
 
-**Expected output:** parking availability, vehicle status and parking fee.
+## 2. Objectives
 
----
+-   To manage a fixed capacity of 15 parking slots.
+-   To register vehicles using their registration numbers.
+-   To validate Indian vehicle registration number formats.
+-   To prevent duplicate vehicle entries.
+-   To assign the first available parking slot automatically.
+-   To calculate parking charges according to vehicle type and parking
+    duration.
+-   To display occupied and available parking slots.
+-   To search for vehicles currently parked on campus.
 
-## 3. Objectives
+## 3. Features of the Program
 
-- Replace a manual gate register with a simple, reliable menu-driven program.
-- Apply core C concepts (structures, arrays, strings, functions, loops, conditionals) to a real campus problem.
-- Handle wrong or unexpected input without crashing.
-- Work as a team: planning, coding, testing and documenting together.
+  -----------------------------------------------------------------------
+  Feature                             Description
+  ----------------------------------- -----------------------------------
+  Vehicle Entry                       Registers a vehicle and assigns an
+                                      available parking slot.
 
----
+  Vehicle Exit                        Removes a vehicle and generates its
+                                      parking bill.
 
-## 4. Features
+  Registration Validation             Checks the registration number
+                                      format.
 
-| # | Menu Option | What it does |
-|---|---|---|
-| 1 | Vehicle Entry | Registers a vehicle, validates the number and type, and assigns the first free slot |
-| 2 | Vehicle Exit | Finds the vehicle, takes the duration in minutes, prints a bill and frees the slot |
-| 3 | Display Parking Status | Shows all 15 slots as occupied or available, with a count summary |
-| 4 | Search Vehicle | Finds a vehicle by registration number and shows its slot, type and rate |
-| 5 | Display Parked Vehicles | Lists all vehicles currently parked and their total |
-| 6 | Exit Program | Ends the program |
+  Duplicate Prevention                Prevents an already parked vehicle
+                                      from entering again.
 
-**Parking rates**
+  Parking Status                      Displays all 15 slots and their
+                                      availability.
 
-| Vehicle Type | Rate |
-|---|---|
-| Bike | Rs. 10 per hour |
-| Car | Rs. 20 per hour |
-| Truck | Rs. 40 per hour |
+  Vehicle Search                      Searches for a vehicle using its
+                                      registration number.
 
-**Billing method:** Exact Time Billing
+  Parked Vehicle List                 Displays all currently parked
+                                      vehicles.
 
-```
-Fee = (duration in minutes x hourly rate) / 60
-```
+  Input Validation                    Handles invalid integer inputs and
+                                      invalid vehicle types.
 
-Example: a car parked for 90 minutes pays (90 x 20) / 60 = **Rs. 30.00**.
+  Automatic Slot Allocation           Assigns the first available parking
+                                      slot.
 
-**Input validation**
+  Parking Full Detection              Displays a message when all 15
+                                      slots are occupied.
+  -----------------------------------------------------------------------
 
-- Registration number: cannot be empty and must be shorter than 20 characters.
-- Registration number is stored in uppercase, with leading and trailing spaces removed at entry.
-- Vehicle type: only Car, Bike or Truck is accepted (any letter case); otherwise it asks again.
-- Duplicate vehicles are rejected.
-- A full parking area shows `PARKING FULL!`.
-- Menu choice and duration must be valid whole numbers; letters and empty input are rejected.
-- Duration must be greater than zero.
-- Over-long input is discarded safely, so it never overflows a buffer or spills into the next question.
+## 4. Parking Charges
 
----
+The system applies different hourly rates according to vehicle type.
+
+  Vehicle Type     Parking Rate
+  -------------- --------------
+  Bike                 ₹10/hour
+  Car                  ₹20/hour
+  Truck                ₹40/hour
+
+### Exact Time Billing
+
+The program calculates the parking fee according to the exact number of
+minutes entered by the user.
+
+**Formula:**
+
+Parking Fee = (Parking Duration in Minutes × Hourly Rate) / 60
+
+**Example:**
+
+For a car parked for 90 minutes:
+
+-   Hourly rate = ₹20
+-   Duration = 90 minutes
+
+Parking Fee = (90 × 20) / 60
+
+**Total Parking Fee = ₹30.00**
+
+The system does not round the duration up to the next hour.
 
 ## 5. Algorithm
 
-1. Start. Mark all 15 slots as empty.
-2. Display the welcome screen and the rate list.
-3. Repeat until the user chooses Exit:
-   1. Show the main menu and read the choice (re-ask if it is not a valid integer).
-   2. **If Entry:**
-      1. Read the registration number, trim spaces, convert to uppercase.
-      2. If it is empty or too long, show an error and return to the menu.
-      3. If the vehicle is already parked, show an error and return to the menu.
-      4. Read the vehicle type until it is Car, Bike or Truck.
-      5. Find the first free slot. If none, print `PARKING FULL!`.
-      6. Otherwise store the vehicle in that slot and print the slot number and rate.
-   3. **If Exit:**
-      1. Read the registration number and convert to uppercase.
-      2. If not found, show an error and return to the menu.
-      3. Read the duration in minutes; if it is zero or negative, show an error.
-      4. Calculate the fee as `minutes x rate / 60`, print the bill, and free the slot.
-   4. **If Display Status:** print every slot and the counts of occupied and available slots.
-   5. **If Search:** read the registration number, look it up, and print its details or "not found".
-   6. **If Display Vehicles:** print only occupied slots and the total.
-   7. **If any other number:** print "Invalid choice".
-4. Stop.
+1.  Start the program.
 
----
+2.  Initialize all 15 parking slots as available.
+
+3.  Display the parking rates and main menu.
+
+4.  Accept the user's menu choice.
+
+5.  Perform the selected operation:
+
+    **Option 1 -- Vehicle Entry**
+
+    -   Accept the vehicle registration number.
+    -   Remove leading and trailing spaces.
+    -   Convert the registration number into uppercase.
+    -   Validate its format.
+    -   Check whether the vehicle is already parked.
+    -   Accept the vehicle type.
+    -   Find the first available parking slot.
+    -   Assign the vehicle to the slot and display its details.
+
+    **Option 2 -- Vehicle Exit**
+
+    -   Accept the vehicle registration number.
+    -   Search for the vehicle.
+    -   Accept the parking duration in minutes.
+    -   Calculate the parking fee using the vehicle's hourly rate.
+    -   Display the parking bill.
+    -   Mark the parking slot as available.
+
+    **Option 3 -- Display Parking Status**
+
+    -   Display all 15 parking slots.
+    -   Count occupied and available slots.
+    -   Display the parking summary.
+
+    **Option 4 -- Search Vehicle**
+
+    -   Accept the registration number.
+    -   Search for the vehicle.
+    -   Display its details if found.
+
+    **Option 5 -- Display Parked Vehicles**
+
+    -   Display all currently parked vehicles.
+    -   Display the total number of parked vehicles.
+
+    **Option 6 -- Exit Program**
+
+    -   Display the exit message.
+    -   Terminate the program.
+
+6.  If an invalid menu choice is entered, display an error message.
+
+7.  Repeat the menu until the user chooses to exit.
+
+8.  Stop.
 
 ## 6. Flowchart
 
-```mermaid
-flowchart TD
-    A([Start]) --> B[Initialize 15 slots as empty]
-    B --> C[Show welcome screen and rates]
-    C --> D[Show main menu and read choice]
-    D --> E{Choice?}
+The following flowchart illustrates the working of the Smart Campus
+Parking System.
 
-    E -->|1 Entry| F[Read registration number<br/>trim spaces and uppercase]
-    F --> G{Empty or too long?}
-    G -->|Yes| H[Print Invalid registration number]
-    G -->|No| I{Already parked?}
-    I -->|Yes| J[Print already parked]
-    I -->|No| K[Read vehicle type until valid]
-    K --> L{Free slot available?}
-    L -->|No| M[Print PARKING FULL]
-    L -->|Yes| N[Store vehicle in slot<br/>print slot and rate]
-
-    E -->|2 Exit| O[Read registration number<br/>convert to uppercase]
-    O --> P{Vehicle found?}
-    P -->|No| Q[Print Vehicle not found]
-    P -->|Yes| R[Read duration in minutes]
-    R --> S{Minutes greater than 0?}
-    S -->|No| T[Print duration error]
-    S -->|Yes| U[Fee = minutes x rate / 60<br/>print bill and free slot]
-
-    E -->|3 Status| V[Print all slots and counts]
-    E -->|4 Search| W[Read number and show details or not found]
-    E -->|5 Parked list| X[Print occupied slots and total]
-    E -->|Other number| Y[Print Invalid choice]
-    E -->|6 Exit program| Z([Stop])
-
-    H --> D
-    J --> D
-    M --> D
-    N --> D
-    Q --> D
-    T --> D
-    U --> D
-    V --> D
-    W --> D
-    X --> D
-    Y --> D
-```
-
----
+![Smart Campus Parking System Flowchart](flowchart.png)
 
 ## 7. C Programming Concepts Used
 
-| Concept | Where it is used |
-|---|---|
-| Variables and data types | `int`, `char`, `long`, `double` for slots, text, numbers and fees |
-| Operators | Arithmetic for the fee, logical `&&`, `||`, `!` and relational checks in validation |
-| Conditional statements | `if`, `else if` and `else` for validation, billing and slot checks |
-| `switch-case` | Main menu handling in `main()` |
-| Loops | `while(1)` for the menu and input retries; `for` for scanning the 15 slots |
-| Arrays | Global array `parking[15]` of slots |
-| Structures | `struct ParkingSlot` holds slot number, registration, type and occupied flag |
-| Strings | `fgets`, `strcmp`, `strcpy`, `strlen`, `strchr`, `strcspn`, `memmove`, `toupper` |
-| Functions | `readLine`, `readInt`, `getParkingRate`, `initializeParking`, `findVehicle`, `findFreeSlot`, `vehicleEntry`, `vehicleExit`, `displayStatus`, `searchVehicle`, `displayVehicles` |
-| Input validation | `fgets` with buffer flush, and `strtol` with `errno` to reject non-numeric input |
-| Pointers (basic use) | `char *` parameters, and `end` pointer used with `strtol` |
-| Macros | `#define` for `MAX_SLOTS`, `VEHICLE_LENGTH`, `TYPE_LENGTH` |
+  -----------------------------------------------------------------------
+  Concept                             Application in the Project
+  ----------------------------------- -----------------------------------
+  Structures                          `struct ParkingSlot` stores the
+                                      slot number, vehicle number,
+                                      vehicle type, and occupancy status.
 
----
+  Arrays                              An array of 15 structures stores
+                                      parking information.
 
-## 8. How to Compile and Run
+  Functions                           Separate functions perform vehicle
+                                      entry, exit, searching, billing,
+                                      and display operations.
 
-**Requirements:** a C compiler such as GCC.
+  Strings                             Registration numbers and vehicle
+                                      types are stored and processed
+                                      using character arrays.
 
-```bash
-# Compile
-gcc -Wall -Wextra -o parking parking.c
+  Loops                               `for` and `while` loops are used
+                                      for searching, validation, and menu
+                                      repetition.
 
-# Run (Linux / macOS)
+  Conditional Statements              `if-else` and `switch-case` handle
+                                      decisions and menu operations.
+
+  Pointers                            Pointers are used in input handling
+                                      and string processing.
+
+  String Functions                    Functions such as `strcmp()`,
+                                      `strcpy()`, `strlen()`, `strchr()`,
+                                      and `strcspn()` are used for string
+                                      manipulation.
+
+  Character Handling                  `isalpha()`, `isdigit()`,
+                                      `isspace()`, and `toupper()`
+                                      validate and process characters.
+
+  Input Conversion                    `strtol()` converts user input into
+                                      integers safely.
+
+  Error Handling                      `errno`, `ERANGE`, and integer
+                                      limits help detect invalid numeric
+                                      input.
+
+  Switch-Case                         Handles the different operations
+                                      selected from the main menu.
+  -----------------------------------------------------------------------
+
+### Important Header Files
+
+-   `stdio.h` -- Input and output operations.
+-   `string.h` -- String manipulation.
+-   `stdlib.h` -- General utilities and `strtol()`.
+-   `ctype.h` -- Character checking and conversion.
+-   `errno.h` -- Error detection during numeric conversion.
+-   `limits.h` -- Integer limits.
+
+## 8. Important Functions
+
+  -----------------------------------------------------------------------
+  Function                            Purpose
+  ----------------------------------- -----------------------------------
+  `readLine()`                        Reads a complete line of input
+                                      safely.
+
+  `readInt()`                         Reads and validates integer input.
+
+  `getParkingRate()`                  Returns the hourly rate according
+                                      to vehicle type.
+
+  `isValidRegistration()`             Validates the vehicle registration
+                                      number.
+
+  `initializeParking()`               Initializes all parking slots.
+
+  `findVehicle()`                     Searches for a vehicle using its
+                                      registration number.
+
+  `findFreeSlot()`                    Finds the first available parking
+                                      slot.
+
+  `vehicleEntry()`                    Registers a vehicle and assigns a
+                                      slot.
+
+  `vehicleExit()`                     Generates the parking bill and
+                                      frees the slot.
+
+  `displayStatus()`                   Displays parking availability and
+                                      occupancy.
+
+  `searchVehicle()`                   Searches for a particular parked
+                                      vehicle.
+
+  `displayVehicles()`                 Displays all currently parked
+                                      vehicles.
+
+  `main()`                            Controls the menu and execution of
+                                      the program.
+  -----------------------------------------------------------------------
+
+## 9. Compilation and Execution
+
+### Requirements
+
+-   GCC Compiler
+-   C programming environment (Linux, Windows with GCC, or WSL)
+-   Terminal or command prompt
+
+### Steps to Compile
+
+1.  Save the source code as `MinihackF.c`.
+2.  Open the terminal in the directory containing the file.
+3.  Compile the program using:
+
+``` bash
+gcc MinihackF.c -o parking
+```
+
+4.  Run the program:
+
+``` bash
 ./parking
+```
 
-# Run (Windows)
+For Windows, run:
+
+``` bash
 parking.exe
 ```
 
-> Replace `parking.c` with the name of your source file if it is different.
+## 10. Sample Test Cases and Outputs
 
----
+The following are representative input/output cases based on the
+program's statements and calculations. The prompts and results shown
+should be compared with the output from your final compiled executable
+before submission.
 
-## 9. Sample Test Cases
+  -----------------------------------------------------------------------
+  Test Case               Input / Condition       Expected Result
+  ----------------------- ----------------------- -----------------------
+  1\. Valid Vehicle Entry UP16AB1234, Car         Vehicle registered and
+                                                  first available slot
+                                                  assigned.
 
-The "Actual Output" column shows what the program printed when each test was run.
+  2\. Invalid             123ABC                  Invalid vehicle
+  Registration                                    registration message
+                                                  displayed.
 
-### 9.1 Normal inputs
+  3\. Duplicate Entry     Enter UP16AB1234 again  Duplicate vehicle
+                                                  message displayed.
 
-| # | Test | Input | Expected Output | Actual Output | Result |
-|---|---|---|---|---|---|
-| 1 | Register a car | Entry; `UK07AB1234`; `car` | Registered as CAR, slot 1, Rs. 20/hour | `Vehicle successfully registered!` `Vehicle Type: CAR` `Assigned Slot: 1` `Parking Rate: Rs. 20/hour` | Pass |
-| 2 | Car bill | Exit; `UK07AB1234`; `90` | Fee Rs. 30.00 and slot freed | `Total Fee : Rs. 30.00` `Vehicle exited successfully!` | Pass |
-| 3 | Bike bill | Entry `DL01X1` `bike`; Exit `DL01X1`, `30` | Rs. 10/hour, fee Rs. 5.00 | `Rate : Rs. 10/hour` `Total Fee : Rs. 5.00` | Pass |
-| 4 | Truck bill | Entry `TR55` `truck`; Exit `TR55`, `120` | Rs. 40/hour, fee Rs. 80.00 | `Rate : Rs. 40/hour` `Total Fee : Rs. 80.00` | Pass |
-| 5 | Lowercase registration | Entry `mh12ab1` `bike`; Search `MH12AB1` | Stored in uppercase and found in slot 1 | `Vehicle Found!` `Registration Number: MH12AB1` `Parking Slot: 1` | Pass |
-| 6 | Empty parking list | Option 5 on a fresh start | No vehicles message, count 0 | `No vehicles currently parked.` `Total Parked Vehicles: 0` | Pass |
+  4\. Invalid Vehicle     Enter Bus               Invalid vehicle type
+  Type                                            message displayed;
+                                                  program asks again.
 
-### 9.2 Boundary cases
+  5\. Vehicle Exit        UP16AB1234, 90 minutes  Parking bill of ₹30.00
+                                                  generated for a car.
 
-| # | Test | Input | Expected Output | Actual Output | Result |
-|---|---|---|---|---|---|
-| 7 | Last slot used | Park 15 vehicles `V1` to `V15` | All 15 slots OCCUPIED, 0 available | `Occupied Slots : 15` `Available Slots : 0` | Pass |
-| 8 | Parking full | Park a 16th vehicle `V16` | Parking full message, vehicle not added | `PARKING FULL!` | Pass |
-| 9 | Registration at length limit | 20-character registration | Rejected (must be shorter than 20 characters) | `Invalid registration number!` | Pass |
-| 10 | Smallest valid duration | Entry `Q1` `bike`; Exit `Q1`, `1` | Fee = 10 / 60 = Rs. 0.17 | `Total Fee : Rs. 0.17` | Pass |
+  6\. Vehicle Search      Search for a parked     Vehicle details
+                          vehicle                 displayed.
 
-### 9.3 Invalid inputs
+  7\. Vehicle Not Found   Search for an           Vehicle not found
+                          unregistered vehicle    message displayed.
 
-| # | Test | Input | Expected Output | Actual Output | Result |
-|---|---|---|---|---|---|
-| 11 | Empty registration | Entry; press Enter only | Error, back to menu | `Invalid registration number!` | Pass |
-| 12 | Duplicate vehicle | Entry `AB12` `car`; Entry `ab12` again | Duplicate rejected (also in lowercase) | `This vehicle is already parked!` | Pass |
-| 13 | Invalid vehicle type | Entry `XY1`; type `bus`, then `car` | Error, asks again, then accepts `car` | `Invalid vehicle type! Enter Car, Bike or Truck.` then registered | Pass |
-| 14 | Vehicle not found (exit) | Exit; `ZZ99` | Not found message | `Vehicle not found!` | Pass |
-| 15 | Vehicle not found (search) | Search; `ZZ99` | Not found message | `Vehicle not found in parking!` | Pass |
-| 16 | Non-numeric duration | Exit a parked vehicle; duration `abc` | Error, asks again | `Invalid input! Enter a valid integer.` | Pass |
-| 17 | Zero duration | Exit a parked vehicle; duration `0` | Error, vehicle stays parked | `Duration must be greater than zero!` | Pass |
-| 18 | Invalid menu number | Menu choice `9` | Invalid choice message | `Invalid choice! Try again.` | Pass |
-| 19 | Letters as menu choice | Menu choice `x` | Error, asks again | `Invalid input! Enter a valid integer.` | Pass |
+  8\. Parking Full        Attempt entry when all  PARKING FULL message
+                          15 slots are occupied   displayed.
 
----
+  9\. Invalid Duration    Enter 0 or a negative   Duration validation
+                          duration                message displayed.
 
-## 10. Limitations and Possible Improvements
+  10\. Invalid Menu       Enter an unsupported    Invalid choice message
+  Choice                  menu number             displayed.
+  -----------------------------------------------------------------------
 
-- Duration is entered manually in minutes (simplified duration, as allowed by the problem statement). It could be calculated automatically using `time()`.
-- Data is kept in memory only, so it is lost when the program closes. File handling could save it.
-- Spaces are trimmed at entry but not at exit or search, so the registration number should be typed without extra spaces when exiting or searching.
-- The vehicle type is asked before the program checks whether the parking is full.
+### Sample Output 1: Successful Vehicle Entry
 
----
+``` text
+Enter vehicle registration number: UP16AB1234
+Enter vehicle type (Car/Bike/Truck): Car
 
-## 11. Repository Contents
-
-```
-.
-├── parking.c     # C source code
-└── README.md     # Project documentation
+Vehicle successfully registered!
+Vehicle Type: CAR
+Assigned Slot: 1
+Parking Rate: Rs. 20/hour
 ```
 
----
+### Sample Output 2: Parking Bill
 
-## 12. Team Contributions
+``` text
+Enter vehicle registration number: UP16AB1234
+Enter parking duration in minutes: 90
 
-| Member | Contribution |
-|---|---|
-| `<Name 1>` | `<e.g. entry/exit logic and fee calculation>` |
-| `<Name 2>` | `<e.g. input validation and testing>` |
-| `<Name 3>` | `<e.g. display/search functions, README and flowchart>` |
+========== PARKING BILL ==========
+Vehicle Number : UP16AB1234
+Vehicle Type   : CAR
+Parking Slot   : 1
+Duration       : 90 minutes
+Rate           : Rs. 20/hour
+Billing Method : Exact Time Billing
+Total Fee      : Rs. 30.00
+==================================
+Vehicle exited successfully!
+Parking slot is now available.
+```
+
+### Sample Output 3: Parking Status
+
+``` text
+========== PARKING STATUS ==========
+Slot 01 : AVAILABLE
+Slot 02 : AVAILABLE
+Slot 03 : AVAILABLE
+...
+Slot 15 : AVAILABLE
+------------------------------------
+Total Slots     : 15
+Occupied Slots  : 0
+Available Slots : 15
+====================================
+```
+
+## 11. Conclusion
+
+The Smart Campus Parking System provides a simple and organized method
+of managing campus parking through a menu-driven C program. It
+demonstrates the practical application of structures, arrays, functions,
+loops, conditional statements, string handling, pointers, and input
+validation.
+
+The project helps reduce manual parking management work by providing
+automatic slot allocation, duplicate vehicle detection, vehicle
+searching, parking status monitoring, and exact-time parking fee
+calculation.
+
+------------------------------------------------------------------------
+
+**Project:** Smart Campus Parking System\
+**Team:** Alpha Architects\
+**Team Number:** 06\
+**Batch:** 18\
+**Programming Language:** C
